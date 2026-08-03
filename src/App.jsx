@@ -7,6 +7,7 @@ import { TL, today, suAy, ayStr, gunFark, oncekiAy } from "./utils/format";
 
 import Sidebar from "./components/Sidebar";
 import GirisEkrani from "./components/GirisEkrani";
+import SecimEkrani from "./components/SecimEkrani";
 import Modal from "./components/Modal";
 import Btn from "./components/Btn";
 import HesapSecici from "./components/HesapSecici";
@@ -442,7 +443,7 @@ function AppShell({ onKilitle }) {
 
         <div className="sr-main-inner">
           <Routes>
-            <Route path="/" element={<Navigate to="/ozet" replace/>}/>
+            <Route path="/" element={<OzetPage x={ctx}/>}/>
             <Route path="/ozet" element={<OzetPage x={ctx}/>}/>
             <Route path="/hesaplar" element={<HesaplarPage x={ctx}/>}/>
             <Route path="/odemeler" element={<OdemelerPage x={ctx}/>}/>
@@ -603,10 +604,15 @@ function AppShell({ onKilitle }) {
 
 export default function App() {
   const [girisYapildi, setGirisYapildi] = useState(false);
+  const [secimYapildi, setSecimYapildi] = useState(false);
 
   if (!girisYapildi) {
     return <GirisEkrani sifre={SIFRE} onGiris={() => setGirisYapildi(true)}/>;
   }
 
-  return <AppShell onKilitle={() => setGirisYapildi(false)}/>;
+  if (!secimYapildi) {
+    return <SecimEkrani onSecim={() => setSecimYapildi(true)}/>;
+  }
+
+  return <AppShell onKilitle={() => { setGirisYapildi(false); setSecimYapildi(false); }}/>;
 }
