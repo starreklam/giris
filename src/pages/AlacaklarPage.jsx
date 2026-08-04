@@ -69,9 +69,9 @@ export default function AlacaklarPage({ x }) {
             const devir = !q && cariDevirMi(a, cariAy);
             return (
               <div key={a.id} style={{ borderBottom: "1px solid #E8E5DC", opacity: tamam ? 0.6 : 1 }}>
-                <div style={{ padding: "12px 20px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }} onClick={() => setAcikKalem(acikKalem === a.id ? null : a.id)}>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                <div style={{ padding: "9px 20px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }} onClick={() => setAcikKalem(acikKalem === a.id ? null : a.id)}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                       <span style={{ fontWeight: 700, fontSize: 14 }}>{a.musteri}</span>
                       {devir && <span className="sr-badge" style={{ background: "#FEE2E2", color: "#B91C1C" }}>↩ {a.acilisAy ? ayKisa(a.acilisAy) : ""} devri</span>}
                       {q && a.acilisAy && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>{ayKisa(a.acilisAy)}</span>}
@@ -79,11 +79,11 @@ export default function AlacaklarPage({ x }) {
                       {kismiOdendi && <span className="sr-badge" style={{ background: "#FEF3C7", color: "#92400E" }}>Kısmi</span>}
                       {!tamam && <VadeRozet vade={a.vade}/>}
                     </div>
-                    {kismiOdendi && <KalanBar toplam={a.toplam} odenen={odenen}/>}
+                    {kismiOdendi && <KalanBar toplam={a.toplam} odenen={odenen} compact/>}
                   </div>
-                  <div style={{ textAlign: "right", minWidth: 90 }}>
-                    <div style={{ fontWeight: 800, fontSize: 16, color: "#065F46" }}>{TL(kalan)}</div>
-                    <div style={{ fontSize: 11, color: "#999" }}>kalan /{TL(a.toplam)}</div>
+                  <div style={{ textAlign: "right", whiteSpace: "nowrap" }}>
+                    <span style={{ fontWeight: 800, fontSize: 15, color: "#065F46" }}>{TL(kalan)}</span>
+                    {kismiOdendi && <span style={{ fontSize: 11, color: "#999", marginLeft: 4 }}>/{TL(a.toplam)}</span>}
                   </div>
                 </div>
                 {acikKalem === a.id && (
