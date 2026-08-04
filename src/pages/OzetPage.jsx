@@ -1,10 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import { C } from "../theme";
 import { TL } from "../utils/format";
+import HizliIslemTablosu from "../components/HizliIslemTablosu";
 
 export default function OzetPage({ x }) {
   const navigate = useNavigate();
-  const { netKasa, nakitGiris, nakitCikis, projeksiyon30, yakin7Borc, topAlacak, topBorc, ayPersonelToplam, nakitHareketler } = x;
+  const { netKasa, nakitGiris, nakitCikis, projeksiyon30, yakin7Borc, topAlacak, topBorc, ayPersonelToplam, hesaplar, setIslemler } = x;
 
   return (
     <div>
@@ -42,26 +43,13 @@ export default function OzetPage({ x }) {
         ))}
       </div>
 
-      <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: "hidden" }}>
-        <div style={{ padding: "16px 20px", borderBottom: `1px solid ${C.border}`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: 13, fontWeight: 700 }}>Son Nakit Hareketleri</span>
-          <span style={{ fontSize: 12, color: C.light }}>Tüm kaynaklar birleşik</span>
-        </div>
-        {nakitHareketler.length === 0 ? (
-          <div style={{ padding: 32, textAlign: "center", color: C.light, fontSize: 13 }}>Henüz hareket yok — işlem, tahsilat veya ödeme ekleyin</div>
-        ) : nakitHareketler.slice(0, 6).map((h, i) => (
-          <div key={i} style={{ padding: "12px 20px", borderBottom: `1px solid ${C.border}`, display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 8, height: 8, borderRadius: "50%", background: h.tip === "gelir" ? "#059669" : "#B91C1C", flexShrink: 0 }}/>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 14, fontWeight: 600 }}>{h.aciklama}</div>
-              <div style={{ fontSize: 12, color: C.light }}>{h.tarih || "—"} · {h.kaynak}</div>
-            </div>
-            <div style={{ fontWeight: 700, fontSize: 15, color: h.tip === "gelir" ? "#065F46" : "#B91C1C" }}>{h.tip === "gelir" ? "+" : "-"}{TL(h.tutar)}</div>
-          </div>
-        ))}
-        {nakitHareketler.length > 6 && (
-          <button onClick={() => navigate("/islemler")} style={{ width: "100%", padding: "12px", background: "none", border: "none", borderTop: `1px solid ${C.border}`, color: "#92400E", fontWeight: 700, fontSize: 13, cursor: "pointer" }}>Tüm işlemleri gör (aylık) →</button>
-        )}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+        <span style={{ fontSize: 13, fontWeight: 700 }}>Hızlı Gelir / Gider Ekle</span>
+        <button onClick={() => navigate("/islemler")} style={{ background: "none", border: "none", color: "#92400E", fontWeight: 700, fontSize: 12, cursor: "pointer" }}>Tüm işlemleri gör (aylık) →</button>
+      </div>
+      <HizliIslemTablosu hesaplar={hesaplar} setIslemler={setIslemler}/>
+      <div style={{ fontSize: 12, color: C.light, marginTop: 10, textAlign: "center" }}>
+        Tutarı gir, türü ve hesabı seç, ✓ ile kaydet (Enter da kaydeder). Kaydedilen satır anında Hesaplar, İşlemler ve Rapor'a yansır.
       </div>
     </div>
   );
