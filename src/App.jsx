@@ -16,10 +16,8 @@ import HesaplarPage from "./pages/HesaplarPage";
 import OdemelerPage from "./pages/OdemelerPage";
 import IslemlerPage from "./pages/IslemlerPage";
 import AlacaklarPage from "./pages/AlacaklarPage";
-import BorclarPage from "./pages/BorclarPage";
 import PersonelPage from "./pages/PersonelPage";
 import OrtaklarPage from "./pages/OrtaklarPage";
-import VadePage from "./pages/VadePage";
 import RaporPage from "./pages/RaporPage";
 import YedekPage from "./pages/YedekPage";
 
@@ -406,8 +404,7 @@ function AppShell({ onKilitle }) {
   };
 
   const uyarilar = {
-    "/vade": yakin7Borc > 0,
-    "/odemeler": gecikmisToplam > 0 || buHaftaCikis > 0,
+    "/odemeler": yakin7Borc > 0 || gecikmisToplam > 0 || buHaftaCikis > 0,
   };
 
   return (
@@ -448,10 +445,10 @@ function AppShell({ onKilitle }) {
             <Route path="/odemeler" element={<OdemelerPage x={ctx}/>}/>
             <Route path="/islemler" element={<IslemlerPage x={ctx}/>}/>
             <Route path="/alacaklar" element={<AlacaklarPage x={ctx}/>}/>
-            <Route path="/borclar" element={<BorclarPage x={ctx}/>}/>
+            <Route path="/borclar" element={<Navigate to="/odemeler" replace/>}/>
             <Route path="/personel" element={<PersonelPage x={ctx}/>}/>
             <Route path="/ortaklar" element={<OrtaklarPage x={ctx}/>}/>
-            <Route path="/vade" element={<VadePage x={ctx}/>}/>
+            <Route path="/vade" element={<Navigate to="/odemeler" replace/>}/>
             <Route path="/rapor" element={<RaporPage x={ctx}/>}/>
             <Route path="/yedek" element={<YedekPage x={ctx}/>}/>
             <Route path="*" element={<Navigate to="/ozet" replace/>}/>

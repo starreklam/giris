@@ -20,22 +20,22 @@ export default function OzetPage({ x }) {
       </div>
 
       {yakin7Borc > 0 && (
-        <div style={{ background: "#FEE2E2", border: "1px solid #FECACA", borderRadius: 12, padding: "14px 18px", marginBottom: 20, display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }} onClick={() => navigate("/vade")}>
+        <div style={{ background: "#FEE2E2", border: "1px solid #FECACA", borderRadius: 12, padding: "14px 18px", marginBottom: 20, display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }} onClick={() => navigate("/odemeler")}>
           <span style={{ fontSize: 20 }}>⚠</span>
           <div style={{ flex: 1 }}>
             <div style={{ fontWeight: 700, fontSize: 14, color: "#B91C1C" }}>Önümüzdeki 7 günde {TL(yakin7Borc)} ödeme var</div>
-            <div style={{ fontSize: 12, color: "#991B1B" }}>Vade Takvimi'ni aç →</div>
+            <div style={{ fontSize: 12, color: "#991B1B" }}>Ödemeler'i aç →</div>
           </div>
         </div>
       )}
 
       <div className="sr-grid">
         {[
-          { label: "Açık Alacak", val: topAlacak, cls: "green" },
-          { label: "Açık Borç", val: topBorc, cls: "red" },
-          { label: "Bu Ay Personel", val: ayPersonelToplam, cls: "amber" },
+          { label: "Açık Alacak", val: topAlacak, cls: "green", to: "/alacaklar" },
+          { label: "Açık Borç", val: topBorc, cls: "red", to: "/odemeler" },
+          { label: "Bu Ay Personel", val: ayPersonelToplam, cls: "amber", to: "/personel" },
         ].map((k) => (
-          <div key={k.label} className={`sr-stat pad-lg ${k.cls}`}>
+          <div key={k.label} className={`sr-stat pad-lg ${k.cls}`} style={{ cursor: "pointer" }} onClick={() => navigate(k.to)}>
             <div className="lbl">{k.label}</div>
             <div className="val">{TL(k.val)}</div>
           </div>

@@ -1,8 +1,22 @@
-import { TL, today, ayStr, ayKisa, suAy } from "../utils/format";
+import { TL, today, ayStr, ayKisa, suAy, gunFark } from "../utils/format";
 import Btn from "../components/Btn";
 import KalanBar from "../components/KalanBar";
 import VadeRozet from "../components/VadeRozet";
 import HesapSecici from "../components/HesapSecici";
+
+/* Vadesi yakın en üstte, vadesiz kalemler en altta (kalan tutara göre) — Ödemeler
+   sayfasıyla aynı, standart sıralama. */
+function vadeyeGoreSirala(list) {
+  return [...list].sort((a, b) => {
+    const kalanA = a.toplam - a.tahsilat.reduce((s, t) => s + (+t.tutar || 0), 0);
+    const kalanB = b.toplam - b.tahsilat.reduce((s, t) => s + (+t.tutar || 0), 0);
+    const ga = gunFark(a.vade), gb = gunFark(b.vade);
+    if (ga === null && gb === null) return kalanB - kalanA;
+    if (ga === null) return 1;
+    if (gb === null) return -1;
+    return ga - gb;
+  });
+}
 
 export default function AlacaklarPage({ x }) {
   const {
@@ -34,7 +48,7 @@ export default function AlacaklarPage({ x }) {
 
       <div className="sr-card">
         <div className="sr-section-head">
-          <span className="title">{ayStr(cariAy)} Alacakları</span>
+          <span className="title">{ayStr(cariAy)} Alacakları — en yakın vadeli üstte</span>
           <Btn small onClick={() => setModal("yeniAlacak")}>+ Alacak Ekle</Btn>
         </div>
         <div style={{ padding: "12px 20px", borderBottom: "1px solid #E8E5DC", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
@@ -42,30 +56,30 @@ export default function AlacaklarPage({ x }) {
         </div>
         {(() => {
           const q = alacakArama.toLowerCase().trim();
-          const list = alacaklar.filter((a) => {
+          const list = vadeyeGoreSirala(alacaklar.filter((a) => {
             const kalan = a.toplam - a.tahsilat.reduce((s, t) => s + (+t.tutar || 0), 0);
             if (q) return a.musteri.toLowerCase().includes(q);
             return cariGorunur(a, kalan, cariAy);
-          });
+          }));
           if (list.length === 0) return <div className="sr-empty">{q ? "Aramayla eşleşen alacak yok" : `${ayStr(cariAy)} için görüntülenecek alacak yok`}</div>;
           return list.map((a) => {
             const odenen = a.tahsilat.reduce((s, t) => s + (+t.tutar || 0), 0);
             const kalan = a.toplam - odenen; const tamam = kalan <= 0;
+            const kismiOdendi = odenen > 0 && !tamam;
             const devir = !q && cariDevirMi(a, cariAy);
             return (
               <div key={a.id} style={{ borderBottom: "1px solid #E8E5DC", opacity: tamam ? 0.6 : 1 }}>
-                <div style={{ padding: "14px 20px", display: "flex", alignItems: "flex-start", gap: 12, cursor: "pointer" }} onClick={() => setAcikKalem(acikKalem === a.id ? null : a.id)}>
+                <div style={{ padding: "12px 20px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }} onClick={() => setAcikKalem(acikKalem === a.id ? null : a.id)}>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                       <span style={{ fontWeight: 700, fontSize: 14 }}>{a.musteri}</span>
                       {devir && <span className="sr-badge" style={{ background: "#FEE2E2", color: "#B91C1C" }}>↩ {a.acilisAy ? ayKisa(a.acilisAy) : ""} devri</span>}
                       {q && a.acilisAy && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>{ayKisa(a.acilisAy)}</span>}
                       {tamam && <span className="sr-badge" style={{ background: "#D1FAE5", color: "#065F46" }}>✓ Tahsil Edildi</span>}
-                      {!tamam && kalan < a.toplam && <span className="sr-badge" style={{ background: "#FEF3C7", color: "#92400E" }}>Kısmi</span>}
+                      {kismiOdendi && <span className="sr-badge" style={{ background: "#FEF3C7", color: "#92400E" }}>Kısmi</span>}
                       {!tamam && <VadeRozet vade={a.vade}/>}
                     </div>
-                    {a.aciklama && <div style={{ fontSize: 12, color: "#999", marginTop: 2 }}>{a.aciklama}</div>}
-                    <KalanBar toplam={a.toplam} odenen={odenen}/>
+                    {kismiOdendi && <KalanBar toplam={a.toplam} odenen={odenen}/>}
                   </div>
                   <div style={{ textAlign: "right", minWidth: 90 }}>
                     <div style={{ fontWeight: 800, fontSize: 16, color: "#065F46" }}>{TL(kalan)}</div>
@@ -74,6 +88,7 @@ export default function AlacaklarPage({ x }) {
                 </div>
                 {acikKalem === a.id && (
                   <div className="sr-detail">
+                    {a.aciklama && <div style={{ fontSize: 12, color: "#999", marginBottom: 12 }}>{a.aciklama}</div>}
                     {a.tahsilat.length > 0 && (
                       <div style={{ marginBottom: 12 }}>
                         <div className="sr-detail-label">Tahsilat Geçmişi</div>
