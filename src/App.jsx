@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 import { Menu, X, Lock } from "lucide-react";
 import { buluttanDinle, buluttaKaydet } from "./firebase";
-import { C, inp } from "./theme";
+import { C } from "./theme";
 import { TL, today, suAy, ayStr, gunFark, oncekiAy } from "./utils/format";
 
 import Sidebar from "./components/Sidebar";
@@ -495,11 +495,11 @@ function AppShell({ onKilitle }) {
               ))}
             </div>
 
-            <div style={{ marginBottom: 12, position: "relative" }}>
-              <label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>
+            <div className="sr-field" style={{ position: "relative" }}>
+              <label>
                 {form.tip === "gelir" ? "MÜŞTERİ ARA (opsiyonel — tutar alacaktan düşer)" : "PERSONEL / TEDARİKÇİ ARA (opsiyonel — tutar oradan düşer)"}
               </label>
-              <input style={inp} value={form.arama || ""} placeholder={form.tip === "gelir" ? "örn: siv → Sivil Pilates" : "örn: ser → Serdar"}
+              <input className="sr-input" value={form.arama || ""} placeholder={form.tip === "gelir" ? "örn: siv → Sivil Pilates" : "örn: ser → Serdar"}
                 onChange={(e) => { f("arama", e.target.value); f("bagliKaynak", null); }}/>
               {oneriler.length > 0 && !secili && (
                 <div style={{ position: "absolute", zIndex: 5, left: 0, right: 0, background: "#fff", border: `1px solid ${C.border}`, borderRadius: 8, marginTop: 4, boxShadow: "0 8px 24px rgba(0,0,0,0.12)", overflow: "hidden" }}>
@@ -519,17 +519,17 @@ function AppShell({ onKilitle }) {
               )}
             </div>
 
-            <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>AÇIKLAMA</label><input style={inp} value={form.aciklama || ""} onChange={(e) => f("aciklama", e.target.value)} placeholder="Ne için?"/></div>
-            <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>TUTAR (₺)</label><input style={inp} type="number" value={form.tutar || ""} onChange={(e) => f("tutar", e.target.value)} placeholder="0"/></div>
-            <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>TARİH</label><input style={inp} type="date" value={form.tarih || today()} onChange={(e) => f("tarih", e.target.value)}/></div>
-            <div style={{ marginBottom: 12 }}>
-              <label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>{form.tip === "gelir" ? "HANGİ HESABA GELDİ" : "HANGİ HESAPTAN ÇIKTI"}</label>
-              <select style={inp} value={form.hesap || hesaplar[0]} onChange={(e) => f("hesap", e.target.value)}>
+            <div className="sr-field"><label>AÇIKLAMA</label><input className="sr-input" value={form.aciklama || ""} onChange={(e) => f("aciklama", e.target.value)} placeholder="Ne için?"/></div>
+            <div className="sr-field"><label>TUTAR (₺)</label><input className="sr-input" type="number" value={form.tutar || ""} onChange={(e) => f("tutar", e.target.value)} placeholder="0"/></div>
+            <div className="sr-field"><label>TARİH</label><input className="sr-input" type="date" value={form.tarih || today()} onChange={(e) => f("tarih", e.target.value)}/></div>
+            <div className="sr-field">
+              <label>{form.tip === "gelir" ? "HANGİ HESABA GELDİ" : "HANGİ HESAPTAN ÇIKTI"}</label>
+              <select className="sr-input" value={form.hesap || hesaplar[0]} onChange={(e) => f("hesap", e.target.value)}>
                 {hesaplar.map((hs) => <option key={hs} value={hs}>{hs}</option>)}
               </select>
             </div>
-            <div style={{ marginBottom: 20 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>KATEGORİ</label>
-              <select style={inp} value={form.kategori || ""} onChange={(e) => f("kategori", e.target.value)}>
+            <div className="sr-field lg"><label>KATEGORİ</label>
+              <select className="sr-input" value={form.kategori || ""} onChange={(e) => f("kategori", e.target.value)}>
                 <option value="">Seç...</option>
                 {form.tip === "gelir" ? <><option>Müşteri Ödemesi</option><option>Avans</option><option>Diğer Gelir</option></> : <><option>Malzeme</option><option>Kira</option><option>Yakıt</option><option>Yemek</option><option>Vergi/SGK</option><option>Maaş</option><option>Diğer Gider</option></>}
               </select>
@@ -555,28 +555,28 @@ function AppShell({ onKilitle }) {
 
       {modal === "yeniAlacak" && (
         <Modal title="Alacak Ekle" onClose={closeModal}>
-          <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>MÜŞTERİ / FİRMA</label><input style={inp} value={form.musteri || ""} onChange={(e) => f("musteri", e.target.value)} placeholder="Müşteri adı"/></div>
-          <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>TOPLAM TUTAR (₺)</label><input style={inp} type="number" value={form.toplam || ""} onChange={(e) => f("toplam", e.target.value)} placeholder="0"/></div>
-          <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>VADE (beklenen tahsilat tarihi)</label><input style={inp} type="date" value={form.vade || ""} onChange={(e) => f("vade", e.target.value)}/></div>
-          <div style={{ marginBottom: 20 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>AÇIKLAMA</label><input style={inp} value={form.aciklama || ""} onChange={(e) => f("aciklama", e.target.value)} placeholder="İş tanımı..."/></div>
+          <div className="sr-field"><label>MÜŞTERİ / FİRMA</label><input className="sr-input" value={form.musteri || ""} onChange={(e) => f("musteri", e.target.value)} placeholder="Müşteri adı"/></div>
+          <div className="sr-field"><label>TOPLAM TUTAR (₺)</label><input className="sr-input" type="number" value={form.toplam || ""} onChange={(e) => f("toplam", e.target.value)} placeholder="0"/></div>
+          <div className="sr-field"><label>VADE (beklenen tahsilat tarihi)</label><input className="sr-input" type="date" value={form.vade || ""} onChange={(e) => f("vade", e.target.value)}/></div>
+          <div className="sr-field lg"><label>AÇIKLAMA</label><input className="sr-input" value={form.aciklama || ""} onChange={(e) => f("aciklama", e.target.value)} placeholder="İş tanımı..."/></div>
           <Btn onClick={() => { setAlacaklar((p) => [...p, { id: `a${Date.now()}`, musteri: form.musteri || "", toplam: +form.toplam || 0, tahsilat: [], tarih: today(), vade: form.vade || "", aciklama: form.aciklama || "", acilisAy: cariAy }]); closeModal(); }}>Ekle</Btn>
         </Modal>
       )}
 
       {modal === "yeniBorc" && (
         <Modal title="Borç Ekle" onClose={closeModal}>
-          <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>ALACAKLI / TEDARİKÇİ</label><input style={inp} value={form.alacakli || ""} onChange={(e) => f("alacakli", e.target.value)} placeholder="Firma / kişi"/></div>
-          <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>TOPLAM TUTAR (₺)</label><input style={inp} type="number" value={form.toplam || ""} onChange={(e) => f("toplam", e.target.value)} placeholder="0"/></div>
-          <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>VADE (son ödeme tarihi)</label><input style={inp} type="date" value={form.vade || ""} onChange={(e) => f("vade", e.target.value)}/></div>
-          <div style={{ marginBottom: 20 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>AÇIKLAMA</label><input style={inp} value={form.aciklama || ""} onChange={(e) => f("aciklama", e.target.value)} placeholder="Açıklama..."/></div>
+          <div className="sr-field"><label>ALACAKLI / TEDARİKÇİ</label><input className="sr-input" value={form.alacakli || ""} onChange={(e) => f("alacakli", e.target.value)} placeholder="Firma / kişi"/></div>
+          <div className="sr-field"><label>TOPLAM TUTAR (₺)</label><input className="sr-input" type="number" value={form.toplam || ""} onChange={(e) => f("toplam", e.target.value)} placeholder="0"/></div>
+          <div className="sr-field"><label>VADE (son ödeme tarihi)</label><input className="sr-input" type="date" value={form.vade || ""} onChange={(e) => f("vade", e.target.value)}/></div>
+          <div className="sr-field lg"><label>AÇIKLAMA</label><input className="sr-input" value={form.aciklama || ""} onChange={(e) => f("aciklama", e.target.value)} placeholder="Açıklama..."/></div>
           <Btn onClick={() => { setBorclar((p) => [...p, { id: `b${Date.now()}`, alacakli: form.alacakli || "", toplam: +form.toplam || 0, odeme: [], tarih: today(), vade: form.vade || "", aciklama: form.aciklama || "", acilisAy: cariAy }]); closeModal(); }}>Ekle</Btn>
         </Modal>
       )}
 
       {modal === "yeniPersonel" && (
         <Modal title="Personel Ekle" onClose={closeModal}>
-          <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>AD SOYAD</label><input style={inp} value={form.ad || ""} onChange={(e) => f("ad", e.target.value)} placeholder="Personel adı"/></div>
-          <div style={{ marginBottom: 16 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>AYLIK MAAŞ (₺)</label><input style={inp} type="number" value={form.maas || ""} onChange={(e) => f("maas", e.target.value)} placeholder="0"/></div>
+          <div className="sr-field"><label>AD SOYAD</label><input className="sr-input" value={form.ad || ""} onChange={(e) => f("ad", e.target.value)} placeholder="Personel adı"/></div>
+          <div className="sr-field" style={{ marginBottom: 16 }}><label>AYLIK MAAŞ (₺)</label><input className="sr-input" type="number" value={form.maas || ""} onChange={(e) => f("maas", e.target.value)} placeholder="0"/></div>
           <label style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20, fontSize: 14, cursor: "pointer" }}>
             <input type="checkbox" checked={!!form.prim} onChange={(e) => f("prim", e.target.checked)}/> Primli çalışan
           </label>
@@ -586,9 +586,9 @@ function AppShell({ onKilitle }) {
 
       {modal === "duzenle" && duzenle && (
         <Modal title={duzenle.tur === "alacak" ? "Alacağı Düzenle" : "Borcu Düzenle"} onClose={() => { setModal(null); setDuzenle(null); }}>
-          <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>{duzenle.tur === "alacak" ? "MÜŞTERİ ADI" : "TEDARİKÇİ / KİŞİ"}</label><input style={inp} value={duzenle.ad} onChange={(e) => setDuzenle({ ...duzenle, ad: e.target.value })}/></div>
-          <div style={{ marginBottom: 12 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>VADE</label><input style={inp} type="date" value={duzenle.vade} onChange={(e) => setDuzenle({ ...duzenle, vade: e.target.value })}/></div>
-          <div style={{ marginBottom: 20 }}><label style={{ fontSize: 12, fontWeight: 600, color: C.mid, display: "block", marginBottom: 5 }}>AÇIKLAMA</label><input style={inp} value={duzenle.aciklama} onChange={(e) => setDuzenle({ ...duzenle, aciklama: e.target.value })}/></div>
+          <div className="sr-field"><label>{duzenle.tur === "alacak" ? "MÜŞTERİ ADI" : "TEDARİKÇİ / KİŞİ"}</label><input className="sr-input" value={duzenle.ad} onChange={(e) => setDuzenle({ ...duzenle, ad: e.target.value })}/></div>
+          <div className="sr-field"><label>VADE</label><input className="sr-input" type="date" value={duzenle.vade} onChange={(e) => setDuzenle({ ...duzenle, vade: e.target.value })}/></div>
+          <div className="sr-field lg"><label>AÇIKLAMA</label><input className="sr-input" value={duzenle.aciklama} onChange={(e) => setDuzenle({ ...duzenle, aciklama: e.target.value })}/></div>
           <div style={{ fontSize: 12, color: C.light, marginBottom: 16, lineHeight: 1.5 }}>Tutarı değiştirmek için pencereyi kapatıp kalemi açın; "yeni iş ekle" ile tutar ekleyebilir, yanlış tahsilatı geçmişten silebilirsiniz.</div>
           <Btn onClick={() => {
             if (duzenle.tur === "alacak") setAlacaklar((p) => p.map((x2) => x2.id === duzenle.id ? { ...x2, musteri: duzenle.ad, vade: duzenle.vade, aciklama: duzenle.aciklama } : x2));

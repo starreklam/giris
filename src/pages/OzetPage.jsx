@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { C } from "../theme";
 import { TL } from "../utils/format";
 import HizliIslemTablosu from "../components/HizliIslemTablosu";
 
@@ -9,7 +8,7 @@ export default function OzetPage({ x }) {
 
   return (
     <div>
-      <div style={{ background: C.text, borderRadius: 16, padding: "28px 32px", marginBottom: 20, position: "relative", overflow: "hidden" }}>
+      <div style={{ background: "#1E1E1E", borderRadius: 16, padding: "28px 32px", marginBottom: 20, position: "relative", overflow: "hidden" }}>
         <div style={{ fontSize: 11, color: "#aaa", textTransform: "uppercase", letterSpacing: "1.2px", marginBottom: 8 }}>Net Kasa — gerçek nakit</div>
         <div className="sr-net-tutar" style={{ fontSize: 52, fontWeight: 800, color: netKasa >= 0 ? "#4ADE80" : "#F87171", letterSpacing: "-2.5px", lineHeight: 1, marginBottom: 16 }}>{TL(netKasa)}</div>
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap" }}>
@@ -30,25 +29,25 @@ export default function OzetPage({ x }) {
         </div>
       )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 16, marginBottom: 20 }}>
+      <div className="sr-grid">
         {[
-          { label: "Açık Alacak", val: topAlacak, color: "#065F46", bg: "#D1FAE5", border: "#A7F3D0" },
-          { label: "Açık Borç", val: topBorc, color: "#B91C1C", bg: "#FEE2E2", border: "#FECACA" },
-          { label: "Bu Ay Personel", val: ayPersonelToplam, color: "#92400E", bg: "#FEF3C7", border: "#FDE68A" },
+          { label: "Açık Alacak", val: topAlacak, cls: "green" },
+          { label: "Açık Borç", val: topBorc, cls: "red" },
+          { label: "Bu Ay Personel", val: ayPersonelToplam, cls: "amber" },
         ].map((k) => (
-          <div key={k.label} style={{ background: k.bg, border: `1px solid ${k.border}`, borderRadius: 12, padding: "18px 20px" }}>
-            <div style={{ fontSize: 11, color: k.color, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.6px", marginBottom: 8 }}>{k.label}</div>
-            <div style={{ fontSize: 26, fontWeight: 800, color: k.color, letterSpacing: "-1px" }}>{TL(k.val)}</div>
+          <div key={k.label} className={`sr-stat pad-lg ${k.cls}`}>
+            <div className="lbl">{k.label}</div>
+            <div className="val">{TL(k.val)}</div>
           </div>
         ))}
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
         <span style={{ fontSize: 13, fontWeight: 700 }}>Hızlı Gelir / Gider Ekle</span>
-        <button onClick={() => navigate("/islemler")} style={{ background: "none", border: "none", color: "#92400E", fontWeight: 700, fontSize: 12, cursor: "pointer" }}>Tüm işlemleri gör (aylık) →</button>
+        <button onClick={() => navigate("/islemler")} className="sr-icon-btn" style={{ color: "#92400E", fontWeight: 700, fontSize: 12 }}>Tüm işlemleri gör (aylık) →</button>
       </div>
       <HizliIslemTablosu hesaplar={hesaplar} setIslemler={setIslemler}/>
-      <div style={{ fontSize: 12, color: C.light, marginTop: 10, textAlign: "center" }}>
+      <div style={{ fontSize: 12, color: "#999", marginTop: 10, textAlign: "center" }}>
         Tutarı gir, türü ve hesabı seç, ✓ ile kaydet (Enter da kaydeder). Kaydedilen satır anında Hesaplar, İşlemler ve Rapor'a yansır.
       </div>
     </div>

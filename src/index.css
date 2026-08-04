@@ -432,6 +432,153 @@ table.sr-quick-table tr:hover td {
   cursor: default;
 }
 
+/* ---------- Genel kart / grid ---------- */
+
+.sr-card {
+  background: #fff;
+  border: 1px solid #E8E5DC;
+  border-radius: 12px;
+}
+
+.sr-card-pad { padding: 18px 20px; }
+
+.sr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sr-grid.tight { gap: 12px; }
+.sr-grid.two { grid-template-columns: 1fr 1fr; }
+.sr-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+
+/* ---------- İstatistik kartı (renkli) ---------- */
+
+.sr-stat {
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid;
+}
+
+.sr-stat.pad-lg { padding: 18px 20px; border-radius: 12px; }
+
+.sr-stat .lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.sr-stat .val {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.sr-stat.pad-lg .val { font-size: 26px; }
+
+.sr-stat .hint { font-size: 12px; margin-top: 4px; }
+
+.sr-stat.green { background: #D1FAE5; border-color: #A7F3D0; }
+.sr-stat.green .lbl, .sr-stat.green .val { color: #065F46; }
+.sr-stat.red { background: #FEE2E2; border-color: #FECACA; }
+.sr-stat.red .lbl, .sr-stat.red .val { color: #B91C1C; }
+.sr-stat.amber { background: #FEF3C7; border-color: #FDE68A; }
+.sr-stat.amber .lbl, .sr-stat.amber .val { color: #92400E; }
+.sr-stat.gray { background: #F3F4F6; border-color: #E5E7EB; }
+.sr-stat.gray .lbl, .sr-stat.gray .val { color: #666; }
+.sr-stat.plain { background: #fff; border-color: #E8E5DC; }
+.sr-stat.plain .lbl { color: #999; }
+.sr-stat.plain-red { background: #fff; border-color: #E8E5DC; }
+.sr-stat.plain-red .lbl, .sr-stat.plain-red .val { color: #B91C1C; }
+.sr-stat.plain-green { background: #fff; border-color: #E8E5DC; }
+.sr-stat.plain-green .lbl, .sr-stat.plain-green .val { color: #065F46; }
+
+/* ---------- Bölüm başlığı (kart içi) ---------- */
+
+.sr-section-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid #E8E5DC;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sr-section-head .title { font-size: 13px; font-weight: 700; }
+.sr-section-head .hint { font-size: 12px; color: #999; }
+
+/* ---------- Hareket satırı ---------- */
+
+.sr-row {
+  padding: 12px 20px;
+  border-bottom: 1px solid #E8E5DC;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sr-row .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sr-row .dot.green { background: #059669; }
+.sr-row .dot.red { background: #B91C1C; }
+.sr-row .dot.blue { background: #3B82F6; }
+
+.sr-row .main { flex: 1; min-width: 0; }
+.sr-row .desc { font-size: 14px; font-weight: 600; }
+.sr-row .meta { font-size: 11px; color: #999; margin-top: 1px; }
+.sr-row .meta.lg { font-size: 12px; }
+
+.sr-row .amount { font-weight: 800; font-size: 15px; white-space: nowrap; }
+.sr-row .amount.green { color: #065F46; }
+.sr-row .amount.red { color: #B91C1C; }
+.sr-row .amount.plain { color: #1E1E1E; }
+
+/* ---------- Boş durum ---------- */
+
+.sr-empty { padding: 32px; text-align: center; color: #999; font-size: 13px; }
+.sr-empty.lg { padding: 40px; }
+
+/* ---------- Ay gezinme ---------- */
+
+.sr-month-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.sr-month-nav .arrow { background: #fff; border: 1px solid #E8E5DC; border-radius: 8px; padding: 8px 14px; font-size: 16px; cursor: pointer; color: #666; }
+.sr-month-nav .label { font-size: 15px; font-weight: 700; min-width: 130px; text-align: center; }
+.sr-month-nav .today-btn { background: #FFF9E6; border: 1px solid #FFC107; border-radius: 8px; padding: 8px 12px; font-size: 12px; cursor: pointer; color: #92400E; font-weight: 600; }
+
+/* ---------- Filtre / seçim çipleri ---------- */
+
+.sr-chip { background: #fff; border: 1px solid #E8E5DC; border-radius: 8px; padding: 7px 16px; font-size: 13px; cursor: pointer; }
+.sr-chip.active { background: #FFC107; border-color: #FFC107; font-weight: 700; }
+
+/* ---------- Form alanı (modal / kart içi girişler) ---------- */
+
+.sr-field { margin-bottom: 12px; }
+.sr-field.lg { margin-bottom: 20px; }
+.sr-field label { font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 5px; }
+
+.sr-input {
+  background: #F7F7F5;
+  border: 1px solid #E0DDD5;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  color: #1E1E1E;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.sr-input.auto { width: auto; }
+
+/* ---------- Detay / açılır panel ---------- */
+
+.sr-detail { padding: 12px 20px 16px; background: #FAFAF8; border-top: 1px solid #E8E5DC; }
+.sr-detail-label { font-size: 11px; font-weight: 700; color: #666; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.sr-detail-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: #fff; border-radius: 6px; margin-bottom: 4px; font-size: 13px; gap: 8px; }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 820px) {

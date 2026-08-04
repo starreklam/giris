@@ -1,4 +1,3 @@
-import { C, inp } from "../theme";
 import { TL, today, ayStr, ayKisa, suAy } from "../utils/format";
 import Btn from "../components/Btn";
 import KalanBar from "../components/KalanBar";
@@ -15,31 +14,31 @@ export default function AlacaklarPage({ x }) {
 
   return (
     <div>
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, flexWrap: "wrap" }}>
-        <button onClick={() => { const d = new Date(cariAy + "-01"); d.setMonth(d.getMonth() - 1); setCariAy(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`); }} style={{ background: "#fff", border: `1px solid ${C.border}`, borderRadius: 8, padding: "8px 14px", fontSize: 16, cursor: "pointer", color: C.mid }}>‹</button>
-        <div style={{ fontSize: 15, fontWeight: 700, minWidth: 130, textAlign: "center" }}>{ayStr(cariAy)}</div>
-        <button onClick={() => { const d = new Date(cariAy + "-01"); d.setMonth(d.getMonth() + 1); setCariAy(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`); }} style={{ background: "#fff", border: `1px solid ${C.border}`, borderRadius: 8, padding: "8px 14px", fontSize: 16, cursor: "pointer", color: C.mid }}>›</button>
-        {cariAy !== suAy() && <button onClick={() => setCariAy(suAy())} style={{ background: "#FFF9E6", border: "1px solid #FFC107", borderRadius: 8, padding: "8px 12px", fontSize: 12, cursor: "pointer", color: "#92400E", fontWeight: 600 }}>Bu aya dön</button>}
+      <div className="sr-month-nav">
+        <button className="arrow" onClick={() => { const d = new Date(cariAy + "-01"); d.setMonth(d.getMonth() - 1); setCariAy(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`); }}>‹</button>
+        <div className="label">{ayStr(cariAy)}</div>
+        <button className="arrow" onClick={() => { const d = new Date(cariAy + "-01"); d.setMonth(d.getMonth() + 1); setCariAy(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`); }}>›</button>
+        {cariAy !== suAy() && <button className="today-btn" onClick={() => setCariAy(suAy())}>Bu aya dön</button>}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 20 }}>
-        <div style={{ background: "#D1FAE5", border: "1px solid #A7F3D0", borderRadius: 10, padding: "14px 16px" }}>
-          <div style={{ fontSize: 11, color: "#065F46", fontWeight: 700, marginBottom: 4 }}>TOPLAM AÇIK ALACAK</div>
-          <div style={{ fontSize: 24, fontWeight: 800, color: "#065F46" }}>{TL(topAlacak)}</div>
+      <div className="sr-grid two tight">
+        <div className="sr-stat green">
+          <div className="lbl">TOPLAM AÇIK ALACAK</div>
+          <div className="val">{TL(topAlacak)}</div>
         </div>
-        <div style={{ background: "#FEF3C7", border: "1px solid #FDE68A", borderRadius: 10, padding: "14px 16px" }}>
-          <div style={{ fontSize: 11, color: "#92400E", fontWeight: 700, marginBottom: 4 }}>TAHSİL EDİLEN</div>
-          <div style={{ fontSize: 24, fontWeight: 800, color: "#92400E" }}>{TL(alacaklar.reduce((s, a) => s + a.tahsilat.reduce((x2, t) => x2 + (+t.tutar || 0), 0), 0))}</div>
+        <div className="sr-stat amber">
+          <div className="lbl">TAHSİL EDİLEN</div>
+          <div className="val">{TL(alacaklar.reduce((s, a) => s + a.tahsilat.reduce((x2, t) => x2 + (+t.tutar || 0), 0), 0))}</div>
         </div>
       </div>
 
-      <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 12, overflow: "hidden" }}>
-        <div style={{ padding: "16px 20px", borderBottom: `1px solid ${C.border}`, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 13, fontWeight: 700 }}>{ayStr(cariAy)} Alacakları</span>
+      <div className="sr-card">
+        <div className="sr-section-head">
+          <span className="title">{ayStr(cariAy)} Alacakları</span>
           <Btn small onClick={() => setModal("yeniAlacak")}>+ Alacak Ekle</Btn>
         </div>
-        <div style={{ padding: "12px 20px", borderBottom: `1px solid ${C.border}`, display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-          <input type="text" placeholder="🔍 Müşteri ara (tüm aylar)..." value={alacakArama} onChange={(e) => setAlacakArama(e.target.value)} style={{ ...inp, flex: "1 1 180px" }}/>
+        <div style={{ padding: "12px 20px", borderBottom: "1px solid #E8E5DC", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+          <input type="text" placeholder="🔍 Müşteri ara (tüm aylar)..." value={alacakArama} onChange={(e) => setAlacakArama(e.target.value)} className="sr-input" style={{ flex: "1 1 180px", width: "auto" }}/>
         </div>
         {(() => {
           const q = alacakArama.toLowerCase().trim();
@@ -48,42 +47,42 @@ export default function AlacaklarPage({ x }) {
             if (q) return a.musteri.toLowerCase().includes(q);
             return cariGorunur(a, kalan, cariAy);
           });
-          if (list.length === 0) return <div style={{ padding: 32, textAlign: "center", color: C.light, fontSize: 13 }}>{q ? "Aramayla eşleşen alacak yok" : `${ayStr(cariAy)} için görüntülenecek alacak yok`}</div>;
+          if (list.length === 0) return <div className="sr-empty">{q ? "Aramayla eşleşen alacak yok" : `${ayStr(cariAy)} için görüntülenecek alacak yok`}</div>;
           return list.map((a) => {
             const odenen = a.tahsilat.reduce((s, t) => s + (+t.tutar || 0), 0);
             const kalan = a.toplam - odenen; const tamam = kalan <= 0;
             const devir = !q && cariDevirMi(a, cariAy);
             return (
-              <div key={a.id} style={{ borderBottom: `1px solid ${C.border}`, opacity: tamam ? 0.6 : 1 }}>
+              <div key={a.id} style={{ borderBottom: "1px solid #E8E5DC", opacity: tamam ? 0.6 : 1 }}>
                 <div style={{ padding: "14px 20px", display: "flex", alignItems: "flex-start", gap: 12, cursor: "pointer" }} onClick={() => setAcikKalem(acikKalem === a.id ? null : a.id)}>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                       <span style={{ fontWeight: 700, fontSize: 14 }}>{a.musteri}</span>
-                      {devir && <span style={{ background: "#FEE2E2", color: "#B91C1C", borderRadius: 10, padding: "2px 8px", fontSize: 11, fontWeight: 600 }}>↩ {a.acilisAy ? ayKisa(a.acilisAy) : ""} devri</span>}
-                      {q && a.acilisAy && <span style={{ background: "#F3F4F6", color: "#666", borderRadius: 10, padding: "2px 8px", fontSize: 11, fontWeight: 600 }}>{ayKisa(a.acilisAy)}</span>}
-                      {tamam && <span style={{ background: "#D1FAE5", color: "#065F46", borderRadius: 10, padding: "2px 8px", fontSize: 11, fontWeight: 600 }}>✓ Tahsil Edildi</span>}
-                      {!tamam && kalan < a.toplam && <span style={{ background: "#FEF3C7", color: "#92400E", borderRadius: 10, padding: "2px 8px", fontSize: 11, fontWeight: 600 }}>Kısmi</span>}
+                      {devir && <span className="sr-badge" style={{ background: "#FEE2E2", color: "#B91C1C" }}>↩ {a.acilisAy ? ayKisa(a.acilisAy) : ""} devri</span>}
+                      {q && a.acilisAy && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>{ayKisa(a.acilisAy)}</span>}
+                      {tamam && <span className="sr-badge" style={{ background: "#D1FAE5", color: "#065F46" }}>✓ Tahsil Edildi</span>}
+                      {!tamam && kalan < a.toplam && <span className="sr-badge" style={{ background: "#FEF3C7", color: "#92400E" }}>Kısmi</span>}
                       {!tamam && <VadeRozet vade={a.vade}/>}
                     </div>
-                    {a.aciklama && <div style={{ fontSize: 12, color: C.light, marginTop: 2 }}>{a.aciklama}</div>}
+                    {a.aciklama && <div style={{ fontSize: 12, color: "#999", marginTop: 2 }}>{a.aciklama}</div>}
                     <KalanBar toplam={a.toplam} odenen={odenen}/>
                   </div>
                   <div style={{ textAlign: "right", minWidth: 90 }}>
                     <div style={{ fontWeight: 800, fontSize: 16, color: "#065F46" }}>{TL(kalan)}</div>
-                    <div style={{ fontSize: 11, color: C.light }}>kalan /{TL(a.toplam)}</div>
+                    <div style={{ fontSize: 11, color: "#999" }}>kalan /{TL(a.toplam)}</div>
                   </div>
                 </div>
                 {acikKalem === a.id && (
-                  <div style={{ padding: "12px 20px 16px", background: "#FAFAF8", borderTop: `1px solid ${C.border}` }}>
+                  <div className="sr-detail">
                     {a.tahsilat.length > 0 && (
                       <div style={{ marginBottom: 12 }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: C.mid, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.5px" }}>Tahsilat Geçmişi</div>
+                        <div className="sr-detail-label">Tahsilat Geçmişi</div>
                         {a.tahsilat.map((t, i) => (
-                          <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 10px", background: "#fff", borderRadius: 6, marginBottom: 4, fontSize: 13, gap: 8 }}>
+                          <div key={i} className="sr-detail-row">
                             <span>{t.tarih || "—"}{t.hesap ? ` · ${t.hesap}` : ""}</span>
                             <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
                               <span style={{ fontWeight: 700, color: "#065F46" }}>+{TL(t.tutar)}</span>
-                              <button onClick={() => setAlacaklar((p) => p.map((x2) => x2.id === a.id ? { ...x2, tahsilat: x2.tahsilat.filter((_, j) => j !== i) } : x2))} title="Bu tahsilatı sil" style={{ background: "none", border: "none", color: C.light, cursor: "pointer", fontSize: 15, lineHeight: 1 }}>×</button>
+                              <button onClick={() => setAlacaklar((p) => p.map((x2) => x2.id === a.id ? { ...x2, tahsilat: x2.tahsilat.filter((_, j) => j !== i) } : x2))} title="Bu tahsilatı sil" className="sr-icon-btn" style={{ fontSize: 15, lineHeight: 1 }}>×</button>
                             </span>
                           </div>
                         ))}
@@ -91,8 +90,8 @@ export default function AlacaklarPage({ x }) {
                     )}
                     {!tamam && (
                       <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                        <input type="number" placeholder="Tahsilat tutarı" style={{ ...inp, width: 160 }} value={form[`tahsilat_${a.id}`] || ""} onChange={(e) => f(`tahsilat_${a.id}`, e.target.value)}/>
-                        <input type="date" style={{ ...inp, width: 150 }} value={form[`tahsilat_tarih_${a.id}`] || today()} onChange={(e) => f(`tahsilat_tarih_${a.id}`, e.target.value)}/>
+                        <input type="number" placeholder="Tahsilat tutarı" className="sr-input auto" style={{ width: 160 }} value={form[`tahsilat_${a.id}`] || ""} onChange={(e) => f(`tahsilat_${a.id}`, e.target.value)}/>
+                        <input type="date" className="sr-input auto" style={{ width: 150 }} value={form[`tahsilat_tarih_${a.id}`] || today()} onChange={(e) => f(`tahsilat_tarih_${a.id}`, e.target.value)}/>
                         <HesapSecici hesaplar={hesaplar} value={form[`tahsilat_hesap_${a.id}`]} onChange={(v) => f(`tahsilat_hesap_${a.id}`, v)}/>
                         <Btn small variant="green" onClick={() => {
                           const tutar = +form[`tahsilat_${a.id}`] || 0; if (!tutar) return;
@@ -102,11 +101,11 @@ export default function AlacaklarPage({ x }) {
                         }}>+ Tahsilat Ekle</Btn>
                       </div>
                     )}
-                    <div style={{ marginTop: 14, paddingTop: 14, borderTop: `1px solid ${C.border}` }}>
-                      <div style={{ fontSize: 11, fontWeight: 700, color: C.mid, marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.4px" }}>Bu müşteriye yeni iş ekle</div>
+                    <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid #E8E5DC" }}>
+                      <div className="sr-detail-label">Bu müşteriye yeni iş ekle</div>
                       <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                        <input type="text" placeholder="İş (örn: cam giydirme)" style={{ ...inp, flex: "2 1 140px", minWidth: 120 }} value={form[`ekIs_a_${a.id}`] || ""} onChange={(e) => f(`ekIs_a_${a.id}`, e.target.value)}/>
-                        <input type="number" placeholder="Tutar" style={{ ...inp, flex: "1 1 90px", minWidth: 90 }} value={form[`ekTutar_a_${a.id}`] || ""} onChange={(e) => f(`ekTutar_a_${a.id}`, e.target.value)}/>
+                        <input type="text" placeholder="İş (örn: cam giydirme)" className="sr-input" style={{ flex: "2 1 140px", minWidth: 120, width: "auto" }} value={form[`ekIs_a_${a.id}`] || ""} onChange={(e) => f(`ekIs_a_${a.id}`, e.target.value)}/>
+                        <input type="number" placeholder="Tutar" className="sr-input" style={{ flex: "1 1 90px", minWidth: 90, width: "auto" }} value={form[`ekTutar_a_${a.id}`] || ""} onChange={(e) => f(`ekTutar_a_${a.id}`, e.target.value)}/>
                         <Btn small onClick={() => {
                           const ekTutar = +form[`ekTutar_a_${a.id}`] || 0; if (!ekTutar) return;
                           const isAd = form[`ekIs_a_${a.id}`] || "Ek iş";
@@ -122,7 +121,7 @@ export default function AlacaklarPage({ x }) {
                         <div style={{ marginTop: 10 }}>
                           {(a.isler || []).map((is, i) => (
                             <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "5px 10px", background: "#fff", borderRadius: 6, marginBottom: 3, fontSize: 12 }}>
-                              <span style={{ color: C.mid }}>{is.tarih || "—"} · {is.ad}</span>
+                              <span style={{ color: "#666" }}>{is.tarih || "—"} · {is.ad}</span>
                               <span style={{ fontWeight: 700 }}>{TL(is.tutar)}</span>
                             </div>
                           ))}
