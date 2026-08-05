@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { ChevronDown, ChevronRight, ArrowLeftRight } from "lucide-react";
 import { TL, today } from "../utils/format";
 import Btn from "../components/Btn";
 
@@ -6,6 +8,7 @@ export default function HesaplarPage({ x }) {
     hesaplar, setHesaplar, hesapBakiye, netKasa, hesapHareketleri,
     hesapFiltre, setHesapFiltre, transferler, setTransferler, form, f,
   } = x;
+  const [transferAcik, setTransferAcik] = useState(false);
 
   return (
     <div>
@@ -37,40 +40,50 @@ export default function HesaplarPage({ x }) {
         </div>
       </div>
 
-      <div className="sr-card" style={{ padding: "18px 20px", marginBottom: 22 }}>
-        <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>↔ Hesaplar Arası Transfer</div>
-        <div style={{ fontSize: 12, color: "#999", marginBottom: 14 }}>Örn: kasadaki nakdi bankaya yatırdın, ya da bir bankadan diğerine havale ettin. Toplam nakdini değiştirmez, sadece hangi hesapta durduğunu günceller.</div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-          <select value={form.transferKaynak || hesaplar[0]} onChange={(e) => f("transferKaynak", e.target.value)} className="sr-input auto" style={{ minWidth: 140 }}>
-            {hesaplar.map((hs) => <option key={hs} value={hs}>{hs}</option>)}
-          </select>
-          <span style={{ color: "#999" }}>→</span>
-          <select value={form.transferHedef || hesaplar[1] || hesaplar[0]} onChange={(e) => f("transferHedef", e.target.value)} className="sr-input auto" style={{ minWidth: 140 }}>
-            {hesaplar.map((hs) => <option key={hs} value={hs}>{hs}</option>)}
-          </select>
-          <input type="number" placeholder="Tutar" className="sr-input auto" style={{ width: 120 }} value={form.transferTutar || ""} onChange={(e) => f("transferTutar", e.target.value)}/>
-          <input type="date" className="sr-input auto" style={{ width: 145 }} value={form.transferTarih || today()} onChange={(e) => f("transferTarih", e.target.value)}/>
-          <input type="text" placeholder="Not (opsiyonel)" className="sr-input" style={{ flex: "1 1 140px", minWidth: 120, width: "auto" }} value={form.transferNot || ""} onChange={(e) => f("transferNot", e.target.value)}/>
-          <Btn small onClick={() => {
-            const tutar = +form.transferTutar || 0; if (!tutar) return;
-            const kaynakHesap = form.transferKaynak || hesaplar[0];
-            const hedef = form.transferHedef || hesaplar[1] || hesaplar[0];
-            if (kaynakHesap === hedef) { alert("Kaynak ve hedef hesap aynı olamaz."); return; }
-            setTransferler((p) => [...p, { id: Date.now(), tutar, tarih: form.transferTarih || today(), kaynakHesap, hedef, not: form.transferNot || "" }]);
-            f("transferTutar", ""); f("transferNot", "");
-          }}>Transfer Yap</Btn>
+      <div className="sr-card" style={{ marginBottom: 22 }}>
+        <div className="sr-section-head" style={{ cursor: "pointer", borderBottom: transferAcik ? "1px solid #E8E5DC" : "none" }} onClick={() => setTransferAcik((v) => !v)}>
+          <span className="title" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            {transferAcik ? <ChevronDown size={15}/> : <ChevronRight size={15}/>}
+            <ArrowLeftRight size={14}/> Hesaplar Arası Transfer
+          </span>
+          <span className="hint">{transferler.length > 0 ? `${transferler.length} kayıt` : "yeni transfer ekle"}</span>
         </div>
-        {transferler.length > 0 && (
-          <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid #E8E5DC" }}>
-            <div className="sr-detail-label">Son Transferler</div>
-            {transferler.slice().sort((a, b) => (b.tarih || "").localeCompare(a.tarih || "")).slice(0, 8).map((t) => (
-              <div key={t.id} className="sr-detail-row">
-                <span style={{ color: "#666", minWidth: 80 }}>{t.tarih || "—"}</span>
-                <span style={{ flex: 1 }}>{t.kaynakHesap} → {t.hedef}{t.not ? ` — ${t.not}` : ""}</span>
-                <span style={{ fontWeight: 700, color: "#1E1E1E" }}>{TL(t.tutar)}</span>
-                <button onClick={() => { if (window.confirm("Bu transferi silmek istediğine emin misin?")) setTransferler((p) => p.filter((x2) => x2.id !== t.id)); }} className="sr-icon-btn" style={{ fontSize: 16, lineHeight: 1 }}>×</button>
+        {transferAcik && (
+          <div style={{ padding: "14px 20px 18px" }}>
+            <div style={{ fontSize: 12, color: "#999", marginBottom: 14 }}>Örn: kasadaki nakdi bankaya yatırdın, ya da bir bankadan diğerine havale ettin. Toplam nakdini değiştirmez, sadece hangi hesapta durduğunu günceller.</div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+              <select value={form.transferKaynak || hesaplar[0]} onChange={(e) => f("transferKaynak", e.target.value)} className="sr-input auto" style={{ minWidth: 140 }}>
+                {hesaplar.map((hs) => <option key={hs} value={hs}>{hs}</option>)}
+              </select>
+              <span style={{ color: "#999" }}>→</span>
+              <select value={form.transferHedef || hesaplar[1] || hesaplar[0]} onChange={(e) => f("transferHedef", e.target.value)} className="sr-input auto" style={{ minWidth: 140 }}>
+                {hesaplar.map((hs) => <option key={hs} value={hs}>{hs}</option>)}
+              </select>
+              <input type="number" placeholder="Tutar" className="sr-input auto" style={{ width: 120 }} value={form.transferTutar || ""} onChange={(e) => f("transferTutar", e.target.value)}/>
+              <input type="date" className="sr-input auto" style={{ width: 145 }} value={form.transferTarih || today()} onChange={(e) => f("transferTarih", e.target.value)}/>
+              <input type="text" placeholder="Not (opsiyonel)" className="sr-input" style={{ flex: "1 1 140px", minWidth: 120, width: "auto" }} value={form.transferNot || ""} onChange={(e) => f("transferNot", e.target.value)}/>
+              <Btn small onClick={() => {
+                const tutar = +form.transferTutar || 0; if (!tutar) return;
+                const kaynakHesap = form.transferKaynak || hesaplar[0];
+                const hedef = form.transferHedef || hesaplar[1] || hesaplar[0];
+                if (kaynakHesap === hedef) { alert("Kaynak ve hedef hesap aynı olamaz."); return; }
+                setTransferler((p) => [...p, { id: Date.now(), tutar, tarih: form.transferTarih || today(), kaynakHesap, hedef, not: form.transferNot || "" }]);
+                f("transferTutar", ""); f("transferNot", "");
+              }}>Transfer Yap</Btn>
+            </div>
+            {transferler.length > 0 && (
+              <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid #E8E5DC" }}>
+                <div className="sr-detail-label">Son Transferler</div>
+                {transferler.slice().sort((a, b) => (b.tarih || "").localeCompare(a.tarih || "")).slice(0, 8).map((t) => (
+                  <div key={t.id} className="sr-detail-row">
+                    <span style={{ color: "#666", minWidth: 80 }}>{t.tarih || "—"}</span>
+                    <span style={{ flex: 1 }}>{t.kaynakHesap} → {t.hedef}{t.not ? ` — ${t.not}` : ""}</span>
+                    <span style={{ fontWeight: 700, color: "#1E1E1E" }}>{TL(t.tutar)}</span>
+                    <button onClick={() => { if (window.confirm("Bu transferi silmek istediğine emin misin?")) setTransferler((p) => p.filter((x2) => x2.id !== t.id)); }} className="sr-icon-btn" style={{ fontSize: 16, lineHeight: 1 }}>×</button>
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
           </div>
         )}
       </div>
