@@ -14,7 +14,6 @@ import HesapSecici from "./components/HesapSecici";
 import OzetPage from "./pages/OzetPage";
 import HesaplarPage from "./pages/HesaplarPage";
 import OdemelerPage from "./pages/OdemelerPage";
-import IslemlerPage from "./pages/IslemlerPage";
 import AlacaklarPage from "./pages/AlacaklarPage";
 import PersonelPage from "./pages/PersonelPage";
 import OrtaklarPage from "./pages/OrtaklarPage";
@@ -443,7 +442,7 @@ function AppShell({ onKilitle }) {
             <Route path="/ozet" element={<OzetPage x={ctx}/>}/>
             <Route path="/hesaplar" element={<HesaplarPage x={ctx}/>}/>
             <Route path="/odemeler" element={<OdemelerPage x={ctx}/>}/>
-            <Route path="/islemler" element={<IslemlerPage x={ctx}/>}/>
+            <Route path="/islemler" element={<Navigate to="/rapor" replace/>}/>
             <Route path="/alacaklar" element={<AlacaklarPage x={ctx}/>}/>
             <Route path="/borclar" element={<Navigate to="/odemeler" replace/>}/>
             <Route path="/personel" element={<PersonelPage x={ctx}/>}/>

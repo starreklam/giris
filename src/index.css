@@ -96,7 +96,7 @@ input[type="number"] { -moz-appearance: textfield; }
 
 .sr-net-pill {
   text-align: right;
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 5px 12px;
   cursor: pointer;
   border: 1px solid transparent;
@@ -141,9 +141,9 @@ input[type="number"] { -moz-appearance: textfield; }
 /* ---------- Buttons ---------- */
 
 .sr-btn {
-  border: none;
-  border-radius: 8px;
-  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 7px 14px;
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
@@ -153,7 +153,7 @@ input[type="number"] { -moz-appearance: textfield; }
   gap: 6px;
 }
 
-.sr-btn-sm { padding: 5px 12px; font-size: 12px; }
+.sr-btn-sm { padding: 4px 10px; font-size: 12px; }
 
 .sr-btn-primary { background: #FFC107; color: #1E1E1E; }
 .sr-btn-ghost { background: transparent; color: #555; border: 1px solid #E0DDD5; }
@@ -179,7 +179,7 @@ input[type="number"] { -moz-appearance: textfield; }
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  border-radius: 10px;
+  border-radius: 999px;
   padding: 2px 8px;
   font-size: 11px;
   font-weight: 600;
@@ -213,21 +213,21 @@ input[type="number"] { -moz-appearance: textfield; }
 
 .sr-modal-box {
   background: #fff;
-  border-radius: 16px;
-  padding: 28px;
-  width: 440px;
+  border-radius: 8px;
+  padding: 20px;
+  width: 380px;
   max-width: 92vw;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 24px 64px rgba(0,0,0,0.15);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
 }
 
 .sr-modal-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-  font-size: 17px;
+  margin-bottom: 14px;
+  font-size: 16px;
   font-weight: 700;
 }
 
@@ -245,7 +245,7 @@ input[type="number"] { -moz-appearance: textfield; }
 .sr-login-box {
   background: #fff;
   border: 1px solid #E8E5DC;
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 36px 28px;
   width: 340px;
   max-width: 92vw;
@@ -290,7 +290,7 @@ input[type="number"] { -moz-appearance: textfield; }
   letter-spacing: 2px;
   padding: 14px 44px;
   border: 1px solid #E0DDD5;
-  border-radius: 10px;
+  border-radius: 6px;
   background: #F7F7F5;
   outline: none;
 }
@@ -319,7 +319,7 @@ input[type="number"] { -moz-appearance: textfield; }
   width: 100%;
   padding: 14px;
   font-size: 15px;
-  border-radius: 10px;
+  border-radius: 6px;
   justify-content: center;
 }
 
@@ -329,7 +329,7 @@ input[type="number"] { -moz-appearance: textfield; }
   overflow-x: auto;
   background: #fff;
   border: 1px solid #E8E5DC;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 table.sr-quick-table {
@@ -437,7 +437,7 @@ table.sr-quick-table tr:hover td {
 .sr-card {
   background: #fff;
   border: 1px solid #E8E5DC;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .sr-card-pad { padding: 18px 20px; }
@@ -456,12 +456,12 @@ table.sr-quick-table tr:hover td {
 /* ---------- İstatistik kartı (renkli) ---------- */
 
 .sr-stat {
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 10px 14px;
   border: 1px solid;
 }
 
-.sr-stat.pad-lg { padding: 13px 18px; border-radius: 12px; }
+.sr-stat.pad-lg { padding: 13px 18px; border-radius: 6px; }
 
 .sr-stat .lbl {
   font-size: 10.5px;
@@ -544,13 +544,13 @@ table.sr-quick-table tr:hover td {
 /* ---------- Ay gezinme ---------- */
 
 .sr-month-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-.sr-month-nav .arrow { background: #fff; border: 1px solid #E8E5DC; border-radius: 8px; padding: 8px 14px; font-size: 16px; cursor: pointer; color: #666; }
-.sr-month-nav .label { font-size: 15px; font-weight: 700; min-width: 130px; text-align: center; }
-.sr-month-nav .today-btn { background: #FFF9E6; border: 1px solid #FFC107; border-radius: 8px; padding: 8px 12px; font-size: 12px; cursor: pointer; color: #92400E; font-weight: 600; }
+.sr-month-nav .arrow { background: #fff; border: 1px solid #E8E5DC; border-radius: 5px; padding: 6px 12px; font-size: 15px; cursor: pointer; color: #666; }
+.sr-month-nav .label { font-size: 14px; font-weight: 700; min-width: 120px; text-align: center; }
+.sr-month-nav .today-btn { background: #FFF9E6; border: 1px solid #FFC107; border-radius: 5px; padding: 6px 12px; font-size: 12px; cursor: pointer; color: #92400E; font-weight: 600; }
 
 /* ---------- Filtre / seçim çipleri ---------- */
 
-.sr-chip { background: #fff; border: 1px solid #E8E5DC; border-radius: 8px; padding: 7px 16px; font-size: 13px; cursor: pointer; }
+.sr-chip { background: #fff; border: 1px solid #E8E5DC; border-radius: 5px; padding: 6px 14px; font-size: 13px; cursor: pointer; }
 .sr-chip.active { background: #FFC107; border-color: #FFC107; font-weight: 700; }
 
 /* ---------- Form alanı (modal / kart içi girişler) ---------- */
@@ -562,8 +562,8 @@ table.sr-quick-table tr:hover td {
 .sr-input {
   background: #F7F7F5;
   border: 1px solid #E0DDD5;
-  border-radius: 8px;
-  padding: 9px 12px;
+  border-radius: 5px;
+  padding: 8px 10px;
   font-size: 14px;
   color: #1E1E1E;
   width: 100%;

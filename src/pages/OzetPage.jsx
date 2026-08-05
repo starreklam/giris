@@ -4,7 +4,7 @@ import HizliIslemTablosu from "../components/HizliIslemTablosu";
 
 export default function OzetPage({ x }) {
   const navigate = useNavigate();
-  const { netKasa, nakitGiris, nakitCikis, projeksiyon30, yakin7Borc, topAlacak, topBorc, ayPersonelToplam, hesaplar, setIslemler } = x;
+  const { netKasa, nakitGiris, nakitCikis, projeksiyon30, yakin7Borc, topAlacak, topBorc, ayPersonelToplam, hesaplar, setIslemler, setRapGorunum } = x;
 
   return (
     <div>
@@ -44,11 +44,11 @@ export default function OzetPage({ x }) {
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
         <span style={{ fontSize: 13, fontWeight: 700 }}>Hızlı Gelir / Gider Ekle</span>
-        <button onClick={() => navigate("/islemler")} className="sr-icon-btn" style={{ color: "#92400E", fontWeight: 700, fontSize: 12 }}>Tüm işlemleri gör (aylık) →</button>
+        <button onClick={() => { setRapGorunum("liste"); navigate("/rapor"); }} className="sr-icon-btn" style={{ color: "#92400E", fontWeight: 700, fontSize: 12 }}>Tüm işlemleri gör (aylık) →</button>
       </div>
       <HizliIslemTablosu hesaplar={hesaplar} setIslemler={setIslemler}/>
       <div style={{ fontSize: 11, color: "#999", marginTop: 8, textAlign: "center" }}>
-        Tutarı gir, türü ve hesabı seç, ✓ ile kaydet (Enter da kaydeder). Kaydedilen satır anında Hesaplar, İşlemler ve Rapor'a yansır.
+        Tutarı gir, türü ve hesabı seç, ✓ ile kaydet (Enter da kaydeder). Kaydedilen satır anında Hesaplar ve Rapor'a yansır.
       </div>
     </div>
   );
