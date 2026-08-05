@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ChevronDown, ChevronRight, ArrowLeftRight } from "lucide-react";
-import { TL, today } from "../utils/format";
+import { ChevronDown, ChevronRight, ArrowLeftRight, Receipt } from "lucide-react";
+import { TL, today, ayStr, suAy, oncekiAy, aySonraki } from "../utils/format";
 import Btn from "../components/Btn";
 
 export default function HesaplarPage({ x }) {
@@ -9,6 +9,8 @@ export default function HesaplarPage({ x }) {
     hesapFiltre, setHesapFiltre, transferler, setTransferler, form, f,
   } = x;
   const [transferAcik, setTransferAcik] = useState(false);
+  const [hareketlerAcik, setHareketlerAcik] = useState(false);
+  const [hesapAy, setHesapAy] = useState(suAy());
 
   return (
     <div>
@@ -88,36 +90,53 @@ export default function HesaplarPage({ x }) {
         )}
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
-        <div style={{ fontSize: 14, fontWeight: 800 }}>Toplam (tüm hesaplar): {TL(netKasa)}</div>
-        <select value={hesapFiltre} onChange={(e) => setHesapFiltre(e.target.value)} className="sr-input auto" style={{ minWidth: 160 }}>
-          <option value="all">Tüm hesaplar</option>
-          {hesaplar.map((hs) => <option key={hs} value={hs}>{hs}</option>)}
-        </select>
-      </div>
+      <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 12 }}>Toplam (tüm hesaplar): {TL(netKasa)}</div>
 
       <div className="sr-card">
-        <div className="sr-section-head">
-          <span className="title">{hesapFiltre === "all" ? "Tüm Hesap Hareketleri" : `${hesapFiltre} — Hareketler`}</span>
+        <div className="sr-section-head" style={{ cursor: "pointer", borderBottom: hareketlerAcik ? "1px solid #E8E5DC" : "none" }} onClick={() => setHareketlerAcik((v) => !v)}>
+          <span className="title" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            {hareketlerAcik ? <ChevronDown size={15}/> : <ChevronRight size={15}/>}
+            <Receipt size={14}/> Hesap Hareketleri
+          </span>
+          <span className="hint">{ayStr(hesapAy)}{hesapFiltre !== "all" ? ` · ${hesapFiltre}` : ""}</span>
         </div>
-        {(() => {
-          const list = hesapHareketleri.filter((h) => hesapFiltre === "all" ? true : (h.hesap || hesaplar[0]) === hesapFiltre);
-          if (list.length === 0) return <div className="sr-empty lg">Bu hesapta hareket yok</div>;
-          return list.slice(0, 60).map((h, i) => (
-            <div key={i} className="sr-row">
-              <div className={`dot ${h.kaynak === "Transfer" ? "blue" : (h.tip === "gelir" ? "green" : "red")}`}/>
-              <div style={{ fontSize: 13, color: "#999", minWidth: 80 }}>{h.tarih || "—"}</div>
-              <div className="main">
-                <div className="desc">{h.aciklama || "—"}</div>
-                <div className="meta lg">{h.kaynak}{hesapFiltre === "all" ? ` · ${h.hesap || hesaplar[0]}` : ""}</div>
+        {hareketlerAcik && (
+          <div>
+            <div style={{ padding: "12px 20px", borderBottom: "1px solid #E8E5DC", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+              <div className="sr-month-nav" style={{ marginBottom: 0 }}>
+                <button className="arrow" onClick={() => setHesapAy(oncekiAy(hesapAy))}>‹</button>
+                <div className="label">{ayStr(hesapAy)}</div>
+                <button className="arrow" onClick={() => setHesapAy(aySonraki(hesapAy))}>›</button>
+                {hesapAy !== suAy() && <button className="today-btn" onClick={() => setHesapAy(suAy())}>Bu aya dön</button>}
               </div>
-              <div className={`amount ${h.kaynak === "Transfer" ? "plain" : (h.tip === "gelir" ? "green" : "red")}`}>{h.tip === "gelir" ? "+" : "-"}{TL(h.tutar)}</div>
-              {h.transferId != null && (
-                <button onClick={() => { if (window.confirm("Bu transferi silmek istediğine emin misin?")) setTransferler((p) => p.filter((x2) => x2.id !== h.transferId)); }} title="Transferi sil" className="sr-icon-btn" style={{ fontSize: 16, lineHeight: 1 }}>×</button>
-              )}
+              <select value={hesapFiltre} onChange={(e) => setHesapFiltre(e.target.value)} className="sr-input auto" style={{ minWidth: 160 }}>
+                <option value="all">Tüm hesaplar</option>
+                {hesaplar.map((hs) => <option key={hs} value={hs}>{hs}</option>)}
+              </select>
             </div>
-          ));
-        })()}
+            {(() => {
+              const list = hesapHareketleri.filter((h) =>
+                (hesapFiltre === "all" ? true : (h.hesap || hesaplar[0]) === hesapFiltre)
+                && (h.tarih || "").startsWith(hesapAy)
+              );
+              if (list.length === 0) return <div className="sr-empty lg">{ayStr(hesapAy)} için hareket yok</div>;
+              return list.map((h, i) => (
+                <div key={i} className="sr-row">
+                  <div className={`dot ${h.kaynak === "Transfer" ? "blue" : (h.tip === "gelir" ? "green" : "red")}`}/>
+                  <div style={{ fontSize: 13, color: "#999", minWidth: 80 }}>{h.tarih || "—"}</div>
+                  <div className="main">
+                    <div className="desc">{h.aciklama || "—"}</div>
+                    <div className="meta lg">{h.kaynak}{hesapFiltre === "all" ? ` · ${h.hesap || hesaplar[0]}` : ""}</div>
+                  </div>
+                  <div className={`amount ${h.kaynak === "Transfer" ? "plain" : (h.tip === "gelir" ? "green" : "red")}`}>{h.tip === "gelir" ? "+" : "-"}{TL(h.tutar)}</div>
+                  {h.transferId != null && (
+                    <button onClick={() => { if (window.confirm("Bu transferi silmek istediğine emin misin?")) setTransferler((p) => p.filter((x2) => x2.id !== h.transferId)); }} title="Transferi sil" className="sr-icon-btn" style={{ fontSize: 16, lineHeight: 1 }}>×</button>
+                  )}
+                </div>
+              ));
+            })()}
+          </div>
+        )}
       </div>
     </div>
   );
