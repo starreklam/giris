@@ -36,11 +36,11 @@ export default function AlacaklarPage({ x }) {
       </div>
 
       <div className="sr-grid two tight">
-        <div className="sr-stat green">
+        <div className="sr-stat plain">
           <div className="lbl">TOPLAM AÇIK ALACAK</div>
           <div className="val">{TL(topAlacak)}</div>
         </div>
-        <div className="sr-stat amber">
+        <div className="sr-stat plain">
           <div className="lbl">TAHSİL EDİLEN</div>
           <div className="val">{TL(alacaklar.reduce((s, a) => s + a.tahsilat.reduce((x2, t) => x2 + (+t.tutar || 0), 0), 0))}</div>
         </div>
@@ -73,16 +73,16 @@ export default function AlacaklarPage({ x }) {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                       <span style={{ fontWeight: 700, fontSize: 14 }}>{a.musteri}</span>
-                      {devir && <span className="sr-badge" style={{ background: "#FEE2E2", color: "#B91C1C" }}>↩ {a.acilisAy ? ayKisa(a.acilisAy) : ""} devri</span>}
+                      {devir && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>↩ {a.acilisAy ? ayKisa(a.acilisAy) : ""} devri</span>}
                       {q && a.acilisAy && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>{ayKisa(a.acilisAy)}</span>}
-                      {tamam && <span className="sr-badge" style={{ background: "#D1FAE5", color: "#065F46" }}>✓ Tahsil Edildi</span>}
-                      {kismiOdendi && <span className="sr-badge" style={{ background: "#FEF3C7", color: "#92400E" }}>Kısmi</span>}
+                      {tamam && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>✓ Tahsil Edildi</span>}
+                      {kismiOdendi && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>Kısmi</span>}
                       {!tamam && <VadeRozet vade={a.vade}/>}
                     </div>
                     {kismiOdendi && <KalanBar toplam={a.toplam} odenen={odenen} compact/>}
                   </div>
                   <div style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                    <span style={{ fontWeight: 800, fontSize: 15, color: "#065F46" }}>{TL(kalan)}</span>
+                    <span style={{ fontWeight: 800, fontSize: 15, color: "#1E1E1E" }}>{TL(kalan)}</span>
                     {kismiOdendi && <span style={{ fontSize: 11, color: "#999", marginLeft: 4 }}>/{TL(a.toplam)}</span>}
                   </div>
                 </div>

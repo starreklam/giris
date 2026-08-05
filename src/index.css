@@ -361,8 +361,6 @@ table.sr-quick-table td .cell-inner {
   padding: 7px 10px;
 }
 
-table.sr-quick-table tr.row-gelir input,
-table.sr-quick-table tr.row-gelir .sr-quick-amount { color: #065F46; }
 table.sr-quick-table tr.row-gider input,
 table.sr-quick-table tr.row-gider .sr-quick-amount { color: #B91C1C; }
 
@@ -402,7 +400,7 @@ table.sr-quick-table tr:hover td {
   white-space: nowrap;
 }
 
-.sr-type-pill.gelir { background: #D1FAE5; color: #065F46; border-color: #A7F3D0; }
+.sr-type-pill.gelir { background: #F3F4F6; color: #1E1E1E; border-color: #E5E7EB; }
 .sr-type-pill.gider { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
 
 .sr-quick-confirm {
@@ -469,32 +467,32 @@ table.sr-quick-table tr:hover td {
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 3px;
+  color: #999;
 }
 
 .sr-stat .val {
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.5px;
+  color: #1E1E1E;
 }
 
 .sr-stat.pad-lg .val { font-size: 21px; }
 
 .sr-stat .hint { font-size: 12px; margin-top: 4px; }
 
-.sr-stat.green { background: #D1FAE5; border-color: #A7F3D0; }
-.sr-stat.green .lbl, .sr-stat.green .val { color: #065F46; }
-.sr-stat.red { background: #FEE2E2; border-color: #FECACA; }
-.sr-stat.red .lbl, .sr-stat.red .val { color: #B91C1C; }
-.sr-stat.amber { background: #FEF3C7; border-color: #FDE68A; }
-.sr-stat.amber .lbl, .sr-stat.amber .val { color: #92400E; }
-.sr-stat.gray { background: #F3F4F6; border-color: #E5E7EB; }
-.sr-stat.gray .lbl, .sr-stat.gray .val { color: #666; }
-.sr-stat.plain { background: #fff; border-color: #E8E5DC; }
-.sr-stat.plain .lbl { color: #999; }
-.sr-stat.plain-red { background: #fff; border-color: #E8E5DC; }
-.sr-stat.plain-red .lbl, .sr-stat.plain-red .val { color: #B91C1C; }
-.sr-stat.plain-green { background: #fff; border-color: #E8E5DC; }
-.sr-stat.plain-green .lbl, .sr-stat.plain-green .val { color: #065F46; }
+/* Kartların hepsi düz beyaz — anlam sadece rakamın rengiyle taşınır, kasa'daki gibi sakin. */
+.sr-stat, .sr-stat.green, .sr-stat.red, .sr-stat.amber, .sr-stat.gray, .sr-stat.plain, .sr-stat.plain-red, .sr-stat.plain-green {
+  background: #fff;
+  border-color: #E8E5DC;
+}
+
+.sr-stat.green .val { color: #065F46; }
+.sr-stat.red .val { color: #B91C1C; }
+.sr-stat.amber .val { color: #92400E; }
+.sr-stat.gray .val { color: #666; }
+.sr-stat.plain-red .val { color: #B91C1C; }
+.sr-stat.plain-green .val { color: #065F46; }
 
 /* ---------- Bölüm başlığı (kart içi) ---------- */
 
@@ -522,9 +520,9 @@ table.sr-quick-table tr:hover td {
 }
 
 .sr-row .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.sr-row .dot.green { background: #059669; }
+.sr-row .dot.green { background: #C4C9D0; }
 .sr-row .dot.red { background: #B91C1C; }
-.sr-row .dot.blue { background: #3B82F6; }
+.sr-row .dot.blue { background: #C4C9D0; }
 
 .sr-row .main { flex: 1; min-width: 0; }
 .sr-row .desc { font-size: 14px; font-weight: 600; }
@@ -532,7 +530,7 @@ table.sr-quick-table tr:hover td {
 .sr-row .meta.lg { font-size: 12px; }
 
 .sr-row .amount { font-weight: 800; font-size: 15px; white-space: nowrap; }
-.sr-row .amount.green { color: #065F46; }
+.sr-row .amount.green { color: #1E1E1E; }
 .sr-row .amount.red { color: #B91C1C; }
 .sr-row .amount.plain { color: #1E1E1E; }
 

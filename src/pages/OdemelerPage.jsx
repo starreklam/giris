@@ -81,10 +81,10 @@ export default function OdemelerPage({ x }) {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                       <span style={{ fontWeight: 700, fontSize: 14 }}>{b.alacakli}</span>
-                      {devir && <span className="sr-badge" style={{ background: "#FEE2E2", color: "#B91C1C" }}>↩ {b.acilisAy ? ayKisa(b.acilisAy) : ""} devri</span>}
+                      {devir && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>↩ {b.acilisAy ? ayKisa(b.acilisAy) : ""} devri</span>}
                       {q && b.acilisAy && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>{ayKisa(b.acilisAy)}</span>}
-                      {tamam && <span className="sr-badge" style={{ background: "#D1FAE5", color: "#065F46" }}>✓ Ödendi</span>}
-                      {kismiOdendi && <span className="sr-badge" style={{ background: "#FEF3C7", color: "#92400E" }}>Kısmi</span>}
+                      {tamam && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>✓ Ödendi</span>}
+                      {kismiOdendi && <span className="sr-badge" style={{ background: "#F3F4F6", color: "#666" }}>Kısmi</span>}
                       {b.aciklama === "Acil ödenecek" && <span className="sr-badge" style={{ background: "#FEE2E2", color: "#B91C1C" }}>⚠ Acil</span>}
                       {!tamam && <VadeRozet vade={b.vade}/>}
                     </div>

@@ -10,11 +10,11 @@ export default function OzetPage({ x }) {
     <div>
       <div style={{ background: "#1E1E1E", borderRadius: 16, padding: "20px 24px", marginBottom: 14, position: "relative", overflow: "hidden" }}>
         <div style={{ fontSize: 11, color: "#aaa", textTransform: "uppercase", letterSpacing: "1.2px", marginBottom: 6 }}>Net Kasa — gerçek nakit</div>
-        <div className="sr-net-tutar" style={{ fontSize: 40, fontWeight: 800, color: netKasa >= 0 ? "#4ADE80" : "#F87171", letterSpacing: "-2px", lineHeight: 1, marginBottom: 12 }}>{TL(netKasa)}</div>
+        <div className="sr-net-tutar" style={{ fontSize: 40, fontWeight: 800, color: netKasa >= 0 ? "#fff" : "#F87171", letterSpacing: "-2px", lineHeight: 1, marginBottom: 12 }}>{TL(netKasa)}</div>
         <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
-          <div><div style={{ fontSize: 11, color: "#888", marginBottom: 1 }}>Nakit Giriş</div><div style={{ fontSize: 15, fontWeight: 700, color: "#4ADE80" }}>{TL(nakitGiris)}</div></div>
+          <div><div style={{ fontSize: 11, color: "#888", marginBottom: 1 }}>Nakit Giriş</div><div style={{ fontSize: 15, fontWeight: 700, color: "#eee" }}>{TL(nakitGiris)}</div></div>
           <div><div style={{ fontSize: 11, color: "#888", marginBottom: 1 }}>Nakit Çıkış</div><div style={{ fontSize: 15, fontWeight: 700, color: "#F87171" }}>{TL(nakitCikis)}</div></div>
-          <div><div style={{ fontSize: 11, color: "#888", marginBottom: 1 }}>30 Gün Projeksiyon</div><div style={{ fontSize: 15, fontWeight: 700, color: projeksiyon30 >= 0 ? "#4ADE80" : "#F87171" }}>{TL(projeksiyon30)}</div></div>
+          <div><div style={{ fontSize: 11, color: "#888", marginBottom: 1 }}>30 Gün Projeksiyon</div><div style={{ fontSize: 15, fontWeight: 700, color: projeksiyon30 >= 0 ? "#eee" : "#F87171" }}>{TL(projeksiyon30)}</div></div>
         </div>
         <div style={{ position: "absolute", right: 20, top: "50%", transform: "translateY(-50%)", fontSize: 76, opacity: 0.05, pointerEvents: "none" }}>★</div>
       </div>
