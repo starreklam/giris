@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { TL, today, ayStr, suAy } from "../utils/format";
 import Btn from "../components/Btn";
 import KalanBar from "../components/KalanBar";
@@ -5,6 +6,21 @@ import HesapSecici from "../components/HesapSecici";
 
 export default function PersonelPage({ x }) {
   const { seciliAy, setSeciliAy, personel, setPersonel, setModal, form, f, hesaplar } = x;
+  const [seciliIdler, setSeciliIdler] = useState([]);
+
+  const secimDegistir = (id) => {
+    setSeciliIdler((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const secilileriKaldir = () => {
+    if (seciliIdler.length === 0) return;
+    if (window.confirm(`Seçili ${seciliIdler.length} personeli kaldırmak istediğine emin misin?`)) {
+      setPersonel((prev) => prev.filter((item) => !seciliIdler.includes(item.id)));
+      setSeciliIdler([]);
+    }
+  };
 
   return (
     <div>
@@ -26,7 +42,10 @@ export default function PersonelPage({ x }) {
         </div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginBottom: 12 }}>
+        {seciliIdler.length > 0 && (
+          <Btn small onClick={secilileriKaldir}>Seçilenleri Kaldır ({seciliIdler.length})</Btn>
+        )}
         <Btn small onClick={() => setModal("yeniPersonel")}>+ Personel Ekle</Btn>
       </div>
 
@@ -41,9 +60,17 @@ export default function PersonelPage({ x }) {
         return (
           <div key={p.id} className="sr-card" style={{ padding: 20, marginBottom: 12 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: 16 }}>{p.ad}</div>
-                {p.prim && <div style={{ fontSize: 11, color: "#E6A800", marginTop: 2 }}>★ Primli çalışan</div>}
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                <input
+                  type="checkbox"
+                  checked={seciliIdler.includes(p.id)}
+                  onChange={() => secimDegistir(p.id)}
+                  style={{ width: 16, height: 16, marginTop: 3, cursor: "pointer" }}
+                />
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: 16 }}>{p.ad}</div>
+                  {p.prim && <div style={{ fontSize: 11, color: "#E6A800", marginTop: 2 }}>★ Primli çalışan</div>}
+                </div>
               </div>
               <div style={{ textAlign: "right" }}>
                 <div style={{ fontSize: 22, fontWeight: 800, color: "#92400E" }}>{TL(toplam)}</div>
