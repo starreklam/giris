@@ -6,7 +6,13 @@ import HesapSecici from "../components/HesapSecici";
 
 export default function PersonelPage({ x }) {
   const { seciliAy, setSeciliAy, personel, setPersonel, setModal, form, f, hesaplar } = x;
+  const [kaldirModu, setKaldirModu] = useState(false);
   const [seciliIdler, setSeciliIdler] = useState([]);
+
+  const kaldirModunuAcKapat = () => {
+    setKaldirModu((prev) => !prev);
+    setSeciliIdler([]);
+  };
 
   const secimDegistir = (id) => {
     setSeciliIdler((prev) =>
@@ -19,6 +25,7 @@ export default function PersonelPage({ x }) {
     if (window.confirm(`Seçili ${seciliIdler.length} personeli kaldırmak istediğine emin misin?`)) {
       setPersonel((prev) => prev.filter((item) => !seciliIdler.includes(item.id)));
       setSeciliIdler([]);
+      setKaldirModu(false);
     }
   };
 
@@ -43,9 +50,10 @@ export default function PersonelPage({ x }) {
       </div>
 
       <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginBottom: 12 }}>
-        {seciliIdler.length > 0 && (
+        {kaldirModu && seciliIdler.length > 0 && (
           <Btn small onClick={secilileriKaldir}>Seçilenleri Kaldır ({seciliIdler.length})</Btn>
         )}
+        <Btn small onClick={kaldirModunuAcKapat}>{kaldirModu ? "Vazgeç" : "Kaldır"}</Btn>
         <Btn small onClick={() => setModal("yeniPersonel")}>+ Personel Ekle</Btn>
       </div>
 
@@ -61,12 +69,14 @@ export default function PersonelPage({ x }) {
           <div key={p.id} className="sr-card" style={{ padding: 20, marginBottom: 12 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
               <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-                <input
-                  type="checkbox"
-                  checked={seciliIdler.includes(p.id)}
-                  onChange={() => secimDegistir(p.id)}
-                  style={{ width: 16, height: 16, marginTop: 3, cursor: "pointer" }}
-                />
+                {kaldirModu && (
+                  <input
+                    type="checkbox"
+                    checked={seciliIdler.includes(p.id)}
+                    onChange={() => secimDegistir(p.id)}
+                    style={{ width: 16, height: 16, marginTop: 3, cursor: "pointer" }}
+                  />
+                )}
                 <div>
                   <div style={{ fontWeight: 700, fontSize: 16 }}>{p.ad}</div>
                   {p.prim && <div style={{ fontSize: 11, color: "#E6A800", marginTop: 2 }}>★ Primli çalışan</div>}
